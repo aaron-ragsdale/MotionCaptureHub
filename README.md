@@ -1,2 +1,19 @@
 # MotionCaptureHub
-building out imu based electronic systems that can capture motion in a wide variety of applications
+
+OpenSportsSense motion-sensing platform for wearables, equipment and a future DIY GameBall.
+
+## First bench test: XIAO ESP32-C6 onboard antenna
+No IMU or external antenna required. Synthetic samples originate on the real microcontroller, not in the browser.
+
+1. Install Arduino IDE and Espressif Arduino-ESP32 3.x; select XIAO ESP32C6 (or appropriate ESP32-C6 board), USB port.
+2. Open firmware/BLEStreamTest/BLEStreamTest.ino. Leave EXTERNAL_ANTENNA=false and upload. Serial monitor 115200.
+3. Clone/download this repository, run `python3 -m http.server 8000` in its root, then open http://localhost:8000 in desktop Chrome or Edge. Alternatively use HTTPS GitHub Pages once enabled manually.
+4. Connect BLE, choose MotionCaptureHub, confirm internal antenna. Choose 100 Hz, 1 m, 60 s and start. Export CSV.
+5. Repeat at 5, 10, 15, 20 and 30 m, with 50/100/200/400 Hz. USB power bank allows portable test; keep orientation and surroundings consistent.
+6. To compare external antenna, power off, attach compatible antenna, set EXTERNAL_ANTENNA=true, upload and repeat. GPIO3 low enables RF switch; GPIO14 low selects onboard, high selects external. Verify against Seeed board revision.
+
+## Protocol
+BLE service 84b00001-6a54-4f9b-91a0-6c3d28e5e001. Characteristics suffix first group 0002 notifications, 0003 control write, 0004 info read. Each notification is 20 bytes little-endian: uint32 sequence, uint32 microsecond timestamp (wraps about every 71.6 minutes), six int16 synthetic values (accel mg, gyro 0.1 deg/s). Control [0] stops; [1, rate low byte, rate high byte] starts and resets sequence. No MTU negotiation needed for 20-byte samples. One notification per sample deliberately stresses connection; batching is future optimization. Effective rate and gaps include host and firmware scheduling effects; not pure RF packet loss. Browser does not expose live RSSI. No guarantee of 400 Hz. CSV history in memory only; export before closing.
+
+## Status
+Firmware and web dashboard source added; compile, browser and hardware validation pending. Future: real six-axis IMU, FIFO/batching, RSSI native diagnostic, calibration, synchronized sensors, enclosure and battery safety validation. No actual motion measurements yet.

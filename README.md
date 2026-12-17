@@ -31,3 +31,6 @@ Firmware and web dashboard source added; compile, browser and hardware validatio
 
 ## Physical IMU BLE bench test
 Upload `firmware/S3IMUTest/S3IMUTest.ino` (SDA GPIO11, SCL GPIO12, VCC 3.3V, common GND, AD0 low). Connect OSS-S3-IMU. Browser reports sensor identity, address, initialization, read errors and chip temperature, even if sensor is absent. No synthetic fallback. Start at 200 Hz, batch 5. MPU6050 assumed (WHO_AM_I 0x68), ±16g/±2000 dps, internal rate 200 Hz; host reads are not data-ready synchronized. Firmware not compiled or hardware tested. Calibration and FIFO/data-ready acquisition are future work.
+
+## Motion Lab
+Browser-side six-axis quaternion orientation, stationary +Z-up bias calibration, relative reference, display-only low-pass filter, acceleration and gyro plots, movement metrics, experimental event candidates, labeled CSV/JSON recordings. Existing S3IMUTest firmware works without upload. Hardware ranges and hardware filtering remain fixed; stream rate and batch are configurable. No magnetometer means yaw drift. Recordings preserve original samples and are local to the tab. Direct MLStudio import not implemented. Heuristic motion events need validation.

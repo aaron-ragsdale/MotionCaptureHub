@@ -28,3 +28,6 @@ BLE service 84b00001-6a54-4f9b-91a0-6c3d28e5e001. Characteristics suffix first g
 
 ## Status
 Firmware and web dashboard source added; compile, browser and hardware validation pending. Future: real six-axis IMU, FIFO/batching, RSSI native diagnostic, calibration, synchronized sensors, enclosure and battery safety validation. No actual motion measurements yet.
+
+## Physical IMU BLE bench test
+Upload `firmware/S3IMUTest/S3IMUTest.ino` (SDA GPIO11, SCL GPIO12, VCC 3.3V, common GND, AD0 low). Connect OSS-S3-IMU. Browser reports sensor identity, address, initialization, read errors and chip temperature, even if sensor is absent. No synthetic fallback. Start at 200 Hz, batch 5. MPU6050 assumed (WHO_AM_I 0x68), ±16g/±2000 dps, internal rate 200 Hz; host reads are not data-ready synchronized. Firmware not compiled or hardware tested. Calibration and FIFO/data-ready acquisition are future work.

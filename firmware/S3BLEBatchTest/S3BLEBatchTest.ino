@@ -35,7 +35,6 @@ portMUX_TYPE stateMux=portMUX_INITIALIZER_UNLOCKED;
 class ServerCallbacks:public BLEServerCallbacks {
   void onConnect(BLEServer*) override {running=false;peerMtu=23;connected=true;}
   void onDisconnect(BLEServer*) override {running=false;connected=false;restartAdv=true;}
-  void onMtuChanged(BLEServer*,esp_ble_gatts_cb_param_t* p) override {peerMtu=p->mtu.mtu;}
 };
 class ControlCallbacks:public BLECharacteristicCallbacks {
   void onWrite(BLECharacteristic* c) override {
@@ -108,6 +107,8 @@ void loop(){
   uint32_t g=generation.load();
   if(g!=seen){seen=g;count=0;}
   if(!connected||!running){count=0;Item discard;while(xQueueReceive(samples,&discard,0)==pdPASS){}delay(2);return;}
+  uint16_t mtu=bleServer->getPeerMTU(bleServer->getConnId());
+  peerMtu=mtu>=23?mtu:23;
   uint32_t cap=(peerMtu.load()-3)/sizeof(Sample);
   uint32_t limit=min(requestedBatch.load(),min((uint32_t)10,max((uint32_t)1,cap)));
   actualBatch=limit;

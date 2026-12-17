@@ -10,6 +10,9 @@ After the heartbeat test, upload [S3BLEStreamTest.ino](firmware/S3BLEStreamTest/
 
 See [architecture and roadmap](docs/architecture.md).
 
+## S3 BLE batching V2 (experimental)
+Upload [S3BLEBatchTest.ino](firmware/S3BLEBatchTest/S3BLEBatchTest.ino), then refresh root dashboard and connect OSS-S3-Motion-V2. Compare batch 1 and 5 at 200/400 Hz, then try 800 Hz. Same 20-byte sample format; notifications concatenate complete samples. Control V2 [1, rate low, rate high, requested batch]. ATT MTU determines the actual batch cap; 5 needs MTU >=103, 10 needs >=203. At MTU 23 it falls back to one sample. Browser cannot force MTU. Separate acquisition task and bounded 256-item FIFO queue. Stats characteristic 0005 returns eight little-endian uint32 counters: scheduled, generated, skipped schedule slots, queue overflow, samples submitted to BLE, notification calls, peer MTU, batch cap. Submitted is not radio delivery confirmation; pending samples at stop and in-flight packets can differ. Stats read may fail on unsupported long-read implementations. V1 remains supported. Experimental source not compiled or hardware-tested. No IMU or Wi-Fi required.
+
 ## First bench test: XIAO ESP32-C6 onboard antenna
 No IMU or external antenna required. Synthetic samples originate on the real microcontroller, not in the browser.
 

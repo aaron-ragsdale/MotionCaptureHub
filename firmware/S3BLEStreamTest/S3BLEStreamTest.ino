@@ -31,8 +31,8 @@ class ServerCallbacks: public BLEServerCallbacks {
 class ControlCallbacks: public BLECharacteristicCallbacks {
   void onWrite(BLECharacteristic* c) override {
     auto v=c->getValue();
-    if(v.size()==1 && v[0]==0){running=false;return;}
-    if(v.size()!=3 || v[0]!=1)return;
+    if(v.length()==1 && v[0]==0){running=false;return;}
+    if(v.length()!=3 || v[0]!=1)return;
     uint16_t hz=(uint8_t)v[1]|((uint16_t)(uint8_t)v[2]<<8);
     if(hz!=50 && hz!=100 && hz!=200 && hz!=400)return;
     running=false;rate=hz;generation.fetch_add(1);running=true;

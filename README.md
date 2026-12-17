@@ -5,6 +5,9 @@ OpenSportsSense motion-sensing platform for wearables, equipment and a future DI
 ## ESP32-S3 SuperMini: BLE connection test
 Upload [BLEConnectionTest.ino](firmware/BLEConnectionTest/BLEConnectionTest.ino) using ESP32S3 Dev Module and Arduino-ESP32 3.x. No antenna switching GPIOs or IMU required. Open [BLE diagnostics](diagnostics/ble.html) via GitHub Pages HTTPS (if enabled) or localhost. Choose OSS-S3-BLE-Test and watch one heartbeat per second. Keep Wi-Fi on Mac connected to internet. Test at 1, 5, 10, 15 and 20 m. Source is not compiled or hardware-tested. The existing XIAO C6 firmware is board-specific; do not use its antenna GPIO code on S3.
 
+## ESP32-S3 SuperMini: BLE motion streaming
+After the heartbeat test, upload [S3BLEStreamTest.ino](firmware/S3BLEStreamTest/S3BLEStreamTest.ino). This uses the same 20-byte protocol as the original C6 streaming test, but no antenna GPIO switching and no Wi-Fi. Open the root index.html via HTTPS or localhost in Chrome, connect to OSS-S3-Motion, and start a 60-second 50 Hz test before increasing to 100, 200 and 400 Hz. The root page supports CSV export. Samples are synthetic, not actual movement; keep the tab visible. Reconnect manually after disconnect. Firmware is not compiled or hardware-tested. No IMU connections required.
+
 See [architecture and roadmap](docs/architecture.md).
 
 ## First bench test: XIAO ESP32-C6 onboard antenna

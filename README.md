@@ -34,3 +34,6 @@ Upload `firmware/S3IMUTest/S3IMUTest.ino` (SDA GPIO11, SCL GPIO12, VCC 3.3V, com
 
 ## Motion Lab
 Browser-side six-axis quaternion orientation, stationary +Z-up bias calibration, relative reference, display-only low-pass filter, acceleration and gyro plots, movement metrics, experimental event candidates, labeled CSV/JSON recordings. Existing S3IMUTest firmware works without upload. Hardware ranges and hardware filtering remain fixed; stream rate and batch are configurable. No magnetometer means yaw drift. Recordings preserve original samples and are local to the tab. Direct MLStudio import not implemented. Heuristic motion events need validation.
+
+### Threshold counter
+Select calibrated acceleration, gyro, magnitude, spin equivalent or rolling intensity, rising/falling crossings, hysteresis and cooldown. Device timestamps drive crossing detection. Live threshold plot and CSV event export. Settings changes and new streams reset the counter; no firmware changes required.

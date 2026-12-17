@@ -17,3 +17,6 @@ MotionCaptureHub is a reusable sensor platform, not a single game. Keep firmware
 5. Hub integration, synchronization, offline deployment, ML export and embedded inference.
 
 Design proposal; not yet implemented beyond existing bench tests.
+
+## Board capabilities
+Keep the common 20-byte IMU frame independent of hardware. XIAO Sense advertises its board ID and exposes 0007 for auxiliary microphone levels and chip temperature. Optional capabilities should be detected from firmware, not assumed from the selected board. Future expansion boards should expose separate capability metadata and sensor channels rather than altering the legacy sample layout.
